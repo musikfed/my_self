@@ -114,7 +114,7 @@ def build(*, check: bool = False) -> None:
                   "  if (input) { input.value = current; input.addEventListener('change', () => {\n"
                   "    const next = input.value;\n"
                   "    if (/^(ru|en|zh|de|hi|fr|fi|ko|ja|it|be)$/.test(next)) "
-                  "location.assign('/my_self/' + next + '/');\n"
+                  "location.assign('/my_self/' + next + '/' + location.search + location.hash);\n"
                   "  }); }\n})();\n</script>")
         page = (localized_head(source, lang, name, intro) + "\n" + localized + "\n"
                 + block + "\n</div>\n" + localized_footer + "\n" + script + "\n</body>\n</html>\n")

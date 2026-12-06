@@ -206,7 +206,7 @@ a.accent-link:hover{color:#731023}
   const input = document.getElementById('resume-language');
   if (input) { input.value = current; input.addEventListener('change', () => {
     const next = input.value;
-    if (/^(ru|en|zh|de|hi|fr|fi|ko|ja|it|be)$/.test(next)) location.assign('/my_self/' + next + '/');
+    if (/^(ru|en|zh|de|hi|fr|fi|ko|ja|it|be)$/.test(next)) location.assign('/my_self/' + next + '/' + location.search + location.hash);
   }); }
 })();
 </script>

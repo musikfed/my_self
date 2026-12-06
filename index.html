@@ -683,37 +683,33 @@ a.accent-link:hover{color:#731023}
   "use strict";
   const supported = ["ru","en","zh","de","hi","fr","fi","ko","ja","it","be"];
   const picker = document.getElementById("resume-language");
+  const params = new URLSearchParams(location.search);
   const hashLanguage = location.hash.slice(1).toLowerCase();
-  // Preserve existing links like /my_self/?utm_source=chatgpt.com#en
-  if (supported.includes(hashLanguage)) {
-    location.replace("/my_self/" + hashLanguage + "/" + location.search);
+  const queryLanguage = (params.get("lang") || "").toLowerCase();
+  const preferences = navigator.languages?.length ? navigator.languages : (navigator.language ? [navigator.language] : []);
+  const preferred = preferences.map(v => v.toLowerCase().split("-")[0]).find(v => supported.includes(v)) || (preferences.length ? "en" : "ru");
+  const explicit = supported.includes(queryLanguage) ? queryLanguage : (supported.includes(hashLanguage) ? hashLanguage : null);
+  const target = explicit || preferred;
+  function destination(language) {
+    const next = new URLSearchParams(location.search);
+    next.delete("lang");
+    const query = next.toString();
+    return "/my_self/" + language + "/" + (query ? "?" + query : "") + (supported.includes(hashLanguage) ? "" : location.hash);
+  }
+  // Root only: translated URLs remain directly accessible and never auto-redirect.
+  // Keep the readable static root as a fallback without JavaScript.
+  if (explicit || target !== "ru") {
+    location.replace(destination(target));
     return;
   }
-  // Existing root URL is a readable Russian landing page for crawlers.
-  // Detect the preferred browser LANGUAGE, not IP geolocation (often a VPN).
-  // Suggest rather than force redirect: Google requires bots and users to see each locale.
-  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language || "ru"];
-  const preferred = preferences.map(v => v.toLowerCase().split("-")[0]).find(v => supported.includes(v)) || "ru";
   if (picker) {
-    picker.value = preferred;
+    picker.value = "ru";
     picker.addEventListener("change", () => {
-      if (supported.includes(picker.value)) location.assign("/my_self/" + picker.value + "/");
+      if (supported.includes(picker.value)) location.assign(destination(picker.value));
     });
   }
-  if (preferred !== "ru") {
-    const selectedLabel = picker?.selectedOptions?.[0]?.textContent || preferred.toUpperCase();
-    const banner = document.createElement("div");
-    banner.className = "locale-suggestion";
-    banner.style.cssText = "margin:12px 34px 0;padding:10px 14px;background:#fff8f9;border:1px solid #efc6cd;border-radius:8px;font:14px Arial,sans-serif";
-    const a = document.createElement("a");
-    a.href = "/my_self/" + preferred + "/";
-    a.textContent = "🌐 " + selectedLabel + " — " + (preferred === "en" ? "Open resume in English" : "Открыть резюме на вашем языке");
-    banner.appendChild(a);
-    const header = document.querySelector(".header-bar");
-    if (header) header.insertAdjacentElement("afterend", banner);
-  }
   document.querySelectorAll("a[data-ui='projects']").forEach(a => a.href =
-    "https://musikfed.github.io/view_my_prj/" + preferred + "/");
+    "https://musikfed.github.io/view_my_prj/ru/");
 })();
 </script>
 </body>
