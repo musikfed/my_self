@@ -56,7 +56,7 @@ def localized_head(source: str, lang: str, name: str, summary: str) -> str:
     def attr(s: str) -> str:
         return html.escape(s, quote=True)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{attr(description)}">', head, count=1)
-    head = re.sub(r'<title>[^<]*</title>', f'<title>{html.escape(name)} — {html.escape(RESUME[lang])} | PEGINELAB</title>', head, count=1)
+    head = re.sub(r'<title>[^<]*</title>', f'<title>{html.escape(name)} — {html.escape(RESUME[lang])} | musikfed</title>', head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]+">', f'<link rel="canonical" href="{BASE}{lang}/">', head, count=1)
     # Root landing page already declares a hreflang cluster; generated children need only one.
     head = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">', "", head)
@@ -81,7 +81,7 @@ def build(*, check: bool = False) -> None:
     header = source[source.index("<body>"): matches[0].start()]
     footer = source[footer_pos : source.index("</footer>", footer_pos) + len("</footer>")]
     # Explicit static translations also survive removal of legacy JS at the root.
-    translations = {"ru":{"projects":"Проекты","caption":"Инженерное портфолио и резюме","foot":"Персональное резюме · PEGINELAB"},"en":{"projects":"Projects","caption":"Engineering portfolio and résumé","foot":"Personal résumé · PEGINELAB"},"zh":{"projects":"项目","caption":"工程项目与个人简历","foot":"个人简历 · PEGINELAB"},"de":{"projects":"Projekte","caption":"Technikportfolio und Lebenslauf","foot":"Persönlicher Lebenslauf · PEGINELAB"},"hi":{"projects":"परियोजनाएँ","caption":"इंजीनियरिंग पोर्टफ़ोलियो और रिज़्यूमे","foot":"व्यक्तिगत रिज़्यूमे · PEGINELAB"},"fr":{"projects":"Projets","caption":"Portfolio technique et CV","foot":"CV personnel · PEGINELAB"},"fi":{"projects":"Projektit","caption":"Tekninen portfolio ja ansioluettelo","foot":"Ansioluettelo · PEGINELAB"},"ko":{"projects":"프로젝트","caption":"엔지니어링 포트폴리오와 이력서","foot":"개인 이력서 · PEGINELAB"},"ja":{"projects":"プロジェクト","caption":"技術ポートフォリオと経歴書","foot":"経歴書 · PEGINELAB"},"it":{"projects":"Progetti","caption":"Portfolio tecnico e curriculum","foot":"Curriculum personale · PEGINELAB"},"be":{"projects":"Праекты","caption":"Інжынернае партфоліа і рэзюмэ","foot":"Асабістае рэзюмэ · PEGINELAB"}}
+    translations = {"ru":{"projects":"Проекты","caption":"Инженерное портфолио и резюме","foot":"Персональное резюме · musikfed"},"en":{"projects":"Projects","caption":"Engineering portfolio and résumé","foot":"Personal résumé · musikfed"},"zh":{"projects":"项目","caption":"工程项目与个人简历","foot":"个人简历 · musikfed"},"de":{"projects":"Projekte","caption":"Technikportfolio und Lebenslauf","foot":"Persönlicher Lebenslauf · musikfed"},"hi":{"projects":"परियोजनाएँ","caption":"इंजीनियरिंग पोर्टफ़ोलियो और रिज़्यूमे","foot":"व्यक्तिगत रिज़्यूमे · musikfed"},"fr":{"projects":"Projets","caption":"Portfolio technique et CV","foot":"CV personnel · musikfed"},"fi":{"projects":"Projektit","caption":"Tekninen portfolio ja ansioluettelo","foot":"Ansioluettelo · musikfed"},"ko":{"projects":"프로젝트","caption":"엔지니어링 포트폴리오와 이력서","foot":"개인 이력서 · musikfed"},"ja":{"projects":"プロジェクト","caption":"技術ポートフォリオと経歴書","foot":"経歴書 · musikfed"},"it":{"projects":"Progetti","caption":"Portfolio tecnico e curriculum","foot":"Curriculum personale · musikfed"},"be":{"projects":"Праекты","caption":"Інжынернае партфоліа і рэзюмэ","foot":"Асабістае рэзюмэ · musikfed"}}
 
     for i, match in enumerate(matches):
         lang = match.group(1)
@@ -106,7 +106,7 @@ def build(*, check: bool = False) -> None:
         localized = localized.replace('data-ui="caption">Инженерное портфолио и резюме', 'data-ui="caption">' + html.escape(translations[lang]["caption"]))
         localized = localized.replace('data-ui="language">Выбрать язык', 'data-ui="language">' + html.escape(LABELS[lang]))
         localized = localized.replace(PROJECT_BASE + '"', PROJECT_BASE + lang + '/"')
-        localized_footer = footer.replace('data-ui="foot">Персональное резюме · PEGINELAB',
+        localized_footer = footer.replace('data-ui="foot">Персональное резюме · musikfed',
                                             'data-ui="foot">' + html.escape(translations[lang]["foot"]))
         # A static page must remain fully readable with JavaScript disabled.
         script = ("<script>\n(() => {\n  const current = " + json.dumps(lang) + ";\n"
